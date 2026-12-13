@@ -1,0 +1,26 @@
+<app-modal-shell title="Reconciliation Record" [wide]="true" (closed)="closed.emit()">
+  <div class="dialog-strip">DATED - 24-06-2026</div>
+
+  <div class="recon-summary triple">
+    <div><small>SYSTEM QTY (TOTAL)</small><b>50 MT</b></div>
+    <div><small>PHYSICAL QTY (TOTAL)</small><b>50 MT</b></div>
+    <div><small>VARIANCE (TOTAL)</small><b class="green">0 MT</b></div>
+  </div>
+
+  <div class="product-banner">
+    <button>‹</button><span>🟨</span>
+    <div><small>15000262</small><b>PPC Cement | Bangur | OPC 53</b></div>
+    <button>›</button>
+  </div>
+
+  <div class="recon-locations">
+    <article>
+      <div class="location-head"><b>GDF (Fresh GD)</b><strong class="red">-5 MT</strong></div>
+      <div class="record-qty"><span>System Quantity <b>50 MT</b></span><span>Physical Quantity <b>45 MT</b></span></div>
+      <p>Reason for Variance: Damaged during Transport</p>
+    </article>
+    <article>
+      <div class="location-head"><b>DMG (Damage)</b><strong class="green">0 MT</strong></div>
+    </article>
+  </div>
+</app-modal-shell>

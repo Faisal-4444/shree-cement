@@ -1,0 +1,8 @@
+<div class="overlay" (click)="closed.emit()">
+  <section class="dialog" [class.wide]="wide" (click)="$event.stopPropagation()">
+    <header class="dialog-head">
+      <b>{{ title }}</b><button (click)="closed.emit()">×</button>
+    </header>
+    <ng-content></ng-content>
+  </section>
+</div>

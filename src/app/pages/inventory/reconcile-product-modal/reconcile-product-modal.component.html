@@ -1,0 +1,37 @@
+<app-modal-shell title="Post Inventory Reconciliation" [wide]="true" (closed)="closed.emit()">
+  <div class="dialog-strip">WAREHOUSE - {{ warehouse }}</div>
+
+  <div class="product-banner">
+    <span>🟨</span>
+    <div><small>{{ currentProduct.code }}</small><b>{{ currentProduct.name }}</b></div>
+    <span class="counter">{{ productIndex + 1 }} / {{ products.length }}</span>
+  </div>
+
+  <div class="recon-summary">
+    <div><small>SYSTEM QTY</small><b>{{ currentProductSystemTotal }} MT</b></div>
+    <div><small>VARIANCE</small>
+      <b [class.red]="totalVariance < 0" [class.green]="totalVariance === 0" [class.orange]="totalVariance > 0">{{ totalVariance > 0 ? '+' : '' }}{{ totalVariance }} MT</b>
+    </div>
+  </div>
+
+  <div class="recon-locations">
+    <article *ngFor="let loc of currentProduct.locations">
+      <div class="location-head"><b>{{ loc.name }}</b><span>System Qty: {{ loc.system }} MT</span></div>
+      <label>Physical Quantity (Enter Quantity in Bags)
+        <div class="input-suffix"><input type="number" [(ngModel)]="loc.physical"><span>MT</span></div>
+      </label>
+      <label *ngIf="num(loc.physical) !== loc.system">Reason for Variance
+        <input [(ngModel)]="loc.reason" placeholder="Enter reason for variance">
+      </label>
+      <div class="variance-line">Variance:
+        <b [class.red]="num(loc.physical) - loc.system < 0" [class.green]="num(loc.physical) === loc.system" [class.orange]="num(loc.physical) - loc.system > 0">{{ num(loc.physical) - loc.system }} MT</b>
+      </div>
+    </article>
+  </div>
+
+  <div class="dialog-actions split">
+    <button class="outline" (click)="previousProduct()" [disabled]="productIndex === 0">‹ Previous</button>
+    <button class="dark-button" *ngIf="productIndex < products.length - 1" (click)="nextProduct()">Next Product ›</button>
+    <button class="primary" *ngIf="productIndex === products.length - 1" (click)="post()">Post Inventory Reconciliation ›</button>
+  </div>
+</app-modal-shell>

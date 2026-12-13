@@ -1,0 +1,23 @@
+<app-modal-shell title="E-Way Bill Extension" (closed)="closed.emit()">
+  <div class="dialog-strip">E-WAY BILL DATE - 26-06-2026</div>
+  <div class="detail-grid">
+    <div><small>INVOICE NUMBER</small><b>1107251309</b></div>
+    <div><small>INVOICE DATE</small><b>26-06-2026</b></div>
+    <div><small>ORDER ID</small><b>4700987</b></div>
+    <div><small>DI NUMBER</small><b>900409985</b></div>
+    <div><small>INVOICED QTY</small><b>60 MT</b></div>
+    <div><small>DOCUMENT NUMBER</small><b>RJ2601000154</b></div>
+    <div><small>SHIP TO</small><b>Nashik Depot</b></div>
+    <div><small>PRODUCT</small><b>Bangur POWERMAX TR PPC PP 50KG</b></div>
+  </div>
+  <div class="form-stack two">
+    <label>Transport Mode<select><option>Road</option><option>Rail</option></select></label>
+    <label>Vehicle Number<input value="MH-14-BT-1122"></label>
+    <label>From Place<input value="Jaipur"></label>
+    <label>From State<select><option>Rajasthan</option><option>Maharashtra</option></select></label>
+    <label>Pincode<input value="110018"></label>
+    <label>Extension Reason Code<select><option>Got into an Accident</option><option>Vehicle Breakdown</option><option>Natural Calamity</option></select></label>
+    <label class="span-two">Extension Remarks<textarea rows="2">Will take 6 more hours</textarea></label>
+  </div>
+  <div class="dialog-actions"><button class="primary full" (click)="confirmed.emit()">Extend E-Way Bill for 24 Hours</button></div>
+</app-modal-shell>

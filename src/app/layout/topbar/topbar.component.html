@@ -1,0 +1,21 @@
+<header class="topbar">
+  <div class="page-identity">
+    <span class="identity-icon">{{ meta.icon }}</span>
+    <b>{{ meta.title }}</b>
+  </div>
+
+  <div class="top-right">
+    <select [(ngModel)]="location" aria-label="Warehouse">
+      <option *ngFor="let w of warehouses" [value]="w">{{ w }}</option>
+    </select>
+    <button class="top-icon" (click)="showNotifications = !showNotifications">♧<i></i></button>
+    <button class="top-icon" (click)="showProfile = !showProfile">⏻</button>
+
+    <div class="top-pop" *ngIf="showNotifications">
+      <b>Notifications</b><p>3 orders require attention</p><p>1 stock reconciliation pending</p>
+    </div>
+    <div class="top-pop profile-pop" *ngIf="showProfile">
+      <b>Sujal Somay</b><p>SAP Code: 11054607</p><button (click)="logout.emit()">Sign out</button>
+    </div>
+  </div>
+</header>

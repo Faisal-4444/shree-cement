@@ -1,0 +1,5 @@
+.table-footer{display:flex;align-items:center;justify-content:space-between;padding:16px 8px;color:#9aa3b2;font-size:9px}
+.pagination{display:flex;gap:5px;align-items:center}
+.pagination button{border:1px solid #e2e6ee;background:#fff;color:#647087;border-radius:5px;min-width:25px;height:26px;font-size:10px}
+.pagination .page-active{border-color:#304fbd;color:#263fae;background:#f6f8ff}
+@media(max-width:700px){.table-footer{flex-direction:column;gap:12px}}

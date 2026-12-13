@@ -1,0 +1,17 @@
+<div class="toolbar">
+  <ng-content></ng-content>
+  <div class="searchbox">
+    <span>⌕</span>
+    <input [ngModel]="search" (ngModelChange)="searchChange.emit($event)" [placeholder]="placeholder">
+  </div>
+  <button class="outline" (click)="filterOpen = !filterOpen">☷ Filter</button>
+</div>
+
+<div class="filter-row" *ngIf="filterOpen">
+  <label>Date from <input type="date" [(ngModel)]="dateFrom"></label>
+  <label>Date to <input type="date" [(ngModel)]="dateTo"></label>
+  <select><option>All Products</option><option>Bangur POWERMAX TR</option></select>
+  <select><option>All Statuses</option><option>Pending</option><option>Generated</option></select>
+  <button class="primary small" (click)="filterOpen = false">Apply filters</button>
+  <button class="text-button" (click)="clear()">Clear</button>
+</div>

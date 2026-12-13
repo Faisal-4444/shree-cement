@@ -1,0 +1,38 @@
+import { CommonModule } from '@angular/common';
+import { Component, inject } from '@angular/core';
+import { ModuleKey } from './models/types';
+import { ToastService } from './services/toast.service';
+import { SidebarComponent } from './layout/sidebar/sidebar.component';
+import { TopbarComponent } from './layout/topbar/topbar.component';
+import { ToastComponent } from './shared/toast/toast.component';
+import { OverviewComponent } from './pages/overview/overview.component';
+import { MigoComponent } from './pages/migo/migo.component';
+import { OrderFulfilmentComponent } from './pages/order-fulfilment/order-fulfilment.component';
+import { InvoiceManagementComponent } from './pages/invoice-management/invoice-management.component';
+import { EwayBillManagementComponent } from './pages/eway-bill-management/eway-bill-management.component';
+import { IntraWarehouseMovementComponent } from './pages/intra-warehouse-movement/intra-warehouse-movement.component';
+import { InventoryComponent } from './pages/inventory/inventory.component';
+import { MrnComponent } from './pages/mrn/mrn.component';
+import { OrdersReportComponent } from './pages/orders-report/orders-report.component';
+import { StockComponent } from './pages/stock/stock.component';
+import { HistoricalBillingComponent } from './pages/historical-billing/historical-billing.component';
+
+@Component({
+  selector: 'app-root',
+  standalone: true,
+  imports: [
+    CommonModule, SidebarComponent, TopbarComponent, ToastComponent,
+    OverviewComponent, MigoComponent, OrderFulfilmentComponent, InvoiceManagementComponent,
+    EwayBillManagementComponent, IntraWarehouseMovementComponent, InventoryComponent,
+    MrnComponent, OrdersReportComponent, StockComponent, HistoricalBillingComponent
+  ],
+  templateUrl: './app.component.html',
+  styleUrls: ['./app.component.css']
+})
+export class AppComponent {
+  private toast = inject(ToastService);
+  active: ModuleKey = 'Overview';
+
+  selectMenu(name: ModuleKey) { this.active = name; }
+  logout() { this.toast.show('Demo session ended.'); }
+}

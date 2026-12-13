@@ -1,0 +1,12 @@
+<div class="table-footer">
+  <span>Showing {{ shown }} of {{ total }} records</span>
+  <div class="pagination">
+    <button (click)="pageChange.emit(1)">«</button>
+    <button (click)="pageChange.emit(page > 1 ? page - 1 : 1)">‹</button>
+    <button class="page-active">{{ page }}</button>
+    <button (click)="pageChange.emit(page + 1)">2</button>
+    <button>3</button><button>…</button><button>16</button>
+    <button (click)="pageChange.emit(page + 1)">›</button>
+    <button>»</button>
+  </div>
+</div>

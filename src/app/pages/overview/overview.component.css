@@ -1,0 +1,49 @@
+:host{display:block}
+.welcome-row{display:flex;justify-content:space-between;align-items:end;margin-bottom:20px}
+.welcome-row h1{font-size:21px;margin:0 0 6px;font-weight:650;color:#20283a}
+.welcome-row p{margin:0;color:#8a93a4;font-size:12px}
+.updated{color:#7c879a;font-size:10px}
+.kpis{display:grid;grid-template-columns:repeat(6,minmax(130px,1fr));gap:13px;margin-bottom:18px}
+.kpi{background:#fff;border:1px solid #e9edf3;border-radius:10px;text-align:left;padding:15px;min-height:116px;box-shadow:0 2px 8px #1c2a4405}
+.kpi-symbol{width:27px;height:27px;border-radius:8px;display:grid;place-items:center;margin-bottom:10px}
+.kpi small{float:right;color:#8d96a7;font-size:10px}
+.kpi strong{display:block;font-size:23px;margin:2px 0 4px}
+.kpi label{font-size:10px;color:#707b8e}
+.purple{background:#f0eaff;color:#8458d8}
+.kpi-symbol.green{background:#e3f8ef}
+.kpi-symbol.red{background:#ffebed}
+.yellow{color:#d38b16}.kpi-symbol.yellow{background:#fff4dc}
+.teal{color:#149a9a}.kpi-symbol.teal{background:#e1f7f7}
+.blue{color:#3154c5}.kpi-symbol.blue{background:#e9efff}
+.overview-grid{display:grid;grid-template-columns:1.35fr 1fr;gap:16px;margin-bottom:16px}
+.panel-head{padding:17px 18px;display:flex;justify-content:space-between;align-items:center}
+.panel-head h3{font-size:13px;margin:0 0 5px}
+.panel-head small{font-size:10px;color:#929bad}
+.product-icon{display:inline-grid;place-items:center;width:22px;height:22px;background:#f4f6f9;border-radius:5px;margin-right:8px}
+.stock-list{padding:0 18px}
+.stock-list>div{display:flex;align-items:center;border-top:1px solid #f0f2f6;padding:11px 0;gap:9px}
+.stock-name{flex:1;font-size:10px;color:#5d687b}
+.stock-list b{font-size:11px}
+.stock-total{margin:5px 18px 16px;padding-top:12px;border-top:1px solid #edf0f4;display:flex;justify-content:space-between;font-size:11px;color:#687287}
+.stock-total b{color:#20283a}
+.ageing-panel{margin-bottom:18px}
+.ageing-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;padding:0 18px 18px}
+.age-card{background:#f8f9fc;border:1px solid #edf0f5;border-radius:8px;padding:12px}
+.age-card small,.age-card span{display:block;color:#8b95a7;font-size:9px}
+.age-card b{display:block;font-size:17px;margin:7px 0}
+.progress{height:5px;background:#e7eaf0;border-radius:10px;margin:9px 0}
+.progress i{display:block;height:100%;border-radius:10px;background:#4e73d7}
+.progress i.green{background:#18ad79}
+.progress i.orange{background:#eea13d}
+.progress i.yellow{background:#d8b340}
+.progress i.red{background:#e65b64}
+
+@media(max-width:1100px){.kpis{grid-template-columns:repeat(3,1fr)}.overview-grid{grid-template-columns:1fr}}
+@media(max-width:700px){
+  .welcome-row{align-items:start;gap:10px;flex-direction:column}
+  .updated{display:none}
+  .kpis{grid-template-columns:repeat(2,1fr);gap:8px}
+  .kpi{padding:11px;min-height:105px}
+  .kpi strong{font-size:20px}
+  .ageing-grid{grid-template-columns:repeat(2,1fr)}
+}

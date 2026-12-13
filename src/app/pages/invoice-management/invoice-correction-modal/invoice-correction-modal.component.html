@@ -1,0 +1,20 @@
+<app-modal-shell title="Invoice Details Correction" (closed)="closed.emit()">
+  <div class="dialog-strip">INVOICE NUMBER - 1107251309</div>
+  <div class="detail-grid">
+    <div><small>INVOICE DATE</small><b>26-06-2026</b></div>
+    <div><small>DOCUMENT NUMBER</small><b>RJ2601000154</b></div>
+    <div><small>DI NUMBER</small><b>900409985</b></div>
+    <div><small>INVOICED QTY</small><b>42.5 MT</b></div>
+    <div><small>SHIP TO</small><b>Nashik Depot</b></div>
+    <div><small>SHIP TO ZONE</small><b>Nabha</b></div>
+    <div><small>PRODUCT</small><b>Bangur POWERMAX TR PPC PP 50KG</b></div>
+    <div><small>VEHICLE NUMBER</small><b>MH-14-BT-1122</b></div>
+  </div>
+  <div class="form-stack">
+    <label>Transporter Name<input value="Mogra Transport Co."></label>
+    <label>Transporter ID<input value="08ADYPS0876G2Z3"></label>
+    <label>Distance<input value="280 KM"></label>
+    <label>Vehicle Number<input value="HR-98-A-9827"></label>
+  </div>
+  <div class="dialog-actions"><button class="primary full" (click)="confirmed.emit()">Update Details</button></div>
+</app-modal-shell>

@@ -1,0 +1,60 @@
+<section class="content">
+  <div class="welcome-row">
+    <div><h1>Good morning, Sujal</h1><p>Here’s what’s happening across your C&amp;F operations today.</p></div>
+    <span class="updated">● Live demo data · Updated just now</span>
+  </div>
+
+  <div class="kpis">
+    <button class="kpi" *ngFor="let k of kpis">
+      <span class="kpi-symbol" [ngClass]="k.tone">◷</span>
+      <small>{{ k.sub }}</small><strong>{{ k.value }}</strong><label>{{ k.label }}</label>
+    </button>
+  </div>
+
+  <div class="overview-grid">
+    <section class="panel">
+      <div class="panel-head">
+        <div><h3>Billed Quantity</h3><small>Product-wise dispatch summary</small></div>
+        <button class="outline" (click)="navigate.emit('Orders')">View report ↗</button>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Product</th><th>Yesterday</th><th>Today</th><th>MTD</th></tr></thead>
+          <tbody>
+            <tr *ngFor="let p of products">
+              <td><span class="product-icon">{{ p.icon }}</span>{{ p.name }}</td>
+              <td>{{ p.yesterday }} MT</td><td>{{ p.today }} MT</td><td><b>{{ p.mtd }} MT</b></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-head">
+        <div><h3>Available Stock</h3><small>Current warehouse inventory</small></div>
+        <button class="outline" (click)="navigate.emit('Stock')">View stock ↗</button>
+      </div>
+      <div class="stock-list">
+        <div *ngFor="let p of products">
+          <span class="product-icon">{{ p.icon }}</span><span class="stock-name">{{ p.name }}</span><b>{{ p.stock }} MT</b>
+        </div>
+      </div>
+      <div class="stock-total">Total available <b>{{ stockTotal }} MT</b></div>
+    </section>
+  </div>
+
+  <section class="panel ageing-panel">
+    <div class="panel-head">
+      <div><h3>Ageing Stock in Warehouse</h3><small>Stock distribution by ageing bucket</small></div>
+      <button class="outline" (click)="navigate.emit('Stock')">Open stock report ↗</button>
+    </div>
+    <div class="ageing-grid">
+      <div *ngFor="let a of ageing" class="age-card">
+        <small>{{ a.label }}</small><b>{{ a.qty }} MT</b>
+        <div class="progress"><i [ngClass]="a.tone" [style.width.%]="a.share"></i></div>
+        <span>{{ a.share }}% of total</span>
+      </div>
+    </div>
+  </section>
+</section>

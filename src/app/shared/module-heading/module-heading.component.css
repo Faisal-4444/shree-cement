@@ -1,0 +1,7 @@
+.module-heading{display:flex;justify-content:space-between;align-items:center;margin:16px 0 18px}
+h1{font-size:19px;margin:0 0 6px;font-weight:650;color:#20283a}
+p{margin:0;color:#8a93a4;font-size:11px}
+@media(max-width:700px){
+  .module-heading{align-items:start;gap:10px;flex-direction:column}
+  h1{font-size:17px}
+}

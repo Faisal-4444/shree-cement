@@ -1,0 +1,20 @@
+.topbar{height:70px;background:#fff;border-bottom:1px solid #e8ebf1;display:flex;align-items:center;justify-content:space-between;padding:0 30px;position:relative}
+.page-identity{display:flex;align-items:center;gap:13px;font-size:13px}
+.identity-icon{width:32px;height:32px;border:1px solid #f15a60;color:#ef4c52;border-radius:50%;display:grid;place-items:center;font-size:16px}
+.top-right{display:flex;align-items:center;gap:15px;position:relative}
+.top-right select{border:1px solid #5268c9;border-radius:7px;background:#fff;color:#46516a;padding:8px 12px;font-size:10px;min-width:205px}
+.top-icon{border:0;background:transparent;color:#667085;font-size:17px;position:relative}
+.top-icon i{position:absolute;width:5px;height:5px;border-radius:50%;background:#ef4b51;right:2px;top:2px}
+.top-pop{position:absolute;z-index:10;right:38px;top:40px;width:230px;padding:14px;background:#fff;border:1px solid #e5e8ef;box-shadow:0 12px 30px #1a25401c;border-radius:9px;font-size:12px}
+.top-pop p{color:#687287;margin:10px 0 0}
+.profile-pop{right:0}
+.profile-pop button{margin-top:10px;border:0;background:#f0f3fa;padding:7px 12px;border-radius:5px}
+
+@media(max-width:1100px){.topbar{padding:0 20px}}
+@media(max-width:700px){
+  .topbar{height:60px;padding:0 12px}
+  .page-identity{font-size:11px}
+  .top-right{gap:7px}
+  .top-right select{min-width:0;width:130px;padding:7px;font-size:9px}
+  .top-pop{right:0}
+}

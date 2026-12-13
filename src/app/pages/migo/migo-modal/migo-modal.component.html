@@ -1,0 +1,27 @@
+<app-modal-shell title="Initiate MIGO" (closed)="closed.emit()">
+  <div class="dialog-strip">STATUS - PARTIAL</div>
+  <div class="detail-grid">
+    <div><small>DI NUMBER</small><b>900409985</b></div>
+    <div><small>LR/GR</small><b>1073/BNR/57</b></div>
+    <div><small>PRODUCT</small><b>Bangur POWERMAX TR PPC PP 50KG</b></div>
+    <div><small>TRANSPORTER NAME</small><b>Bhairavnath Roadline</b></div>
+    <div><small>TOTAL QUANTITY</small><b>40 MT</b></div>
+    <div><small>PENDING QUANTITY</small><b>20 MT</b></div>
+    <div><small>SOURCE PLANT</small><b>Beawar Plant</b></div>
+    <div><small>VEHICLE</small><b>RJ-14-GA-7821</b></div>
+    <div><small>INVOICE NUMBER</small><b>900409985</b></div>
+    <div><small>INVOICE DATE</small><b>26-06-2026</b></div>
+  </div>
+
+  <div class="section-label">INWARD QUANTITY - 20 MT</div>
+  <div class="chip-row"><span>GDF (Fresh GD) - 18 MT</span><span>STG (Shortage) - 2 MT</span></div>
+
+  <h4>Allocate Pending Quantity</h4>
+  <div class="allocation-grid">
+    <label *ngFor="let n of allocationTypes">{{ n }}<input type="number" placeholder="0 MT"></label>
+  </div>
+
+  <div class="dialog-actions">
+    <button class="primary full" (click)="confirmed.emit()">Confirm MIGO ›</button>
+  </div>
+</app-modal-shell>

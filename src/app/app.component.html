@@ -1,0 +1,23 @@
+<div class="shell">
+  <app-sidebar [active]="active" (selectMenu)="selectMenu($event)" (logout)="logout()"></app-sidebar>
+
+  <main class="main">
+    <app-topbar [active]="active" (logout)="logout()"></app-topbar>
+
+    <ng-container [ngSwitch]="active">
+      <app-overview *ngSwitchCase="'Overview'" (navigate)="selectMenu($event)"></app-overview>
+      <app-migo *ngSwitchCase="'MIGO'"></app-migo>
+      <app-order-fulfilment *ngSwitchCase="'Order Fulfilment'"></app-order-fulfilment>
+      <app-invoice-management *ngSwitchCase="'Invoice Management'"></app-invoice-management>
+      <app-eway-bill-management *ngSwitchCase="'E-Way Bill Management'"></app-eway-bill-management>
+      <app-intra-warehouse-movement *ngSwitchCase="'Intra-Warehouse Movement'"></app-intra-warehouse-movement>
+      <app-inventory *ngSwitchCase="'Inventory'"></app-inventory>
+      <app-mrn *ngSwitchCase="'MRN'"></app-mrn>
+      <app-orders-report *ngSwitchCase="'Orders'"></app-orders-report>
+      <app-stock *ngSwitchCase="'Stock'"></app-stock>
+      <app-historical-billing *ngSwitchCase="'Historical Billing'"></app-historical-billing>
+    </ng-container>
+  </main>
+</div>
+
+<app-toast></app-toast>

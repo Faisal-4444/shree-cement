@@ -1,0 +1,14 @@
+<app-modal-shell title="Post Inventory Reconciliation" (closed)="closed.emit()">
+  <div class="dialog-strip">ORDER RECONCILIATION</div>
+  <div class="form-stack">
+    <label>Select Warehouse for Reconciliation
+      <select [(ngModel)]="warehouse">
+        <option *ngFor="let w of warehouses" [value]="w">{{ w }}</option>
+      </select>
+    </label>
+    <label>Enter Reconciler's Name<input [(ngModel)]="reconciler"></label>
+  </div>
+  <div class="dialog-actions">
+    <button class="primary full" (click)="proceed.emit({ warehouse: warehouse, reconciler: reconciler })">Proceed ›</button>
+  </div>
+</app-modal-shell>

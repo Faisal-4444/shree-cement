@@ -1,0 +1,3 @@
+.toast{position:fixed;right:25px;bottom:25px;background:#fff;border:1px solid #dce4eb;box-shadow:0 10px 35px #1c2a442b;border-radius:8px;padding:13px 16px;z-index:100;display:flex;align-items:center;gap:10px;font-size:11px}
+.toast span{background:#dcf8eb;color:#0a9c67;border-radius:50%;width:20px;height:20px;display:grid;place-items:center}
+.toast button{border:0;background:transparent;color:#7c8798;margin-left:8px;font-size:16px}
