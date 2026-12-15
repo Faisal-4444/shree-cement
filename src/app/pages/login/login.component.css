@@ -1,0 +1,248 @@
+:host {
+    display: block;
+    min-height: 100vh
+}
+
+.auth-shell {
+    min-height: 100vh;
+    display: grid;
+    place-items: center;
+    padding: 25px;
+    background: linear-gradient(120deg, #111a2dde, #172235b8), radial-gradient(ellipse at 75% 20%, #687786 0, transparent 38%), linear-gradient(135deg, #353b41, #151a20);
+    font-family: 'Inter', Arial, sans-serif
+}
+
+.auth-card {
+    width: min(800px, 94vw);
+    min-height: 650px;
+    background: #fff;
+    border-radius: 18px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    position: relative;
+    padding: 72px 48px 24px;
+    box-shadow: 0 20px 60px #0005
+}
+
+.brand-title {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: clamp(42px, 6vw, 64px);
+    font-weight: 700;
+    letter-spacing: -2px;
+    color: #263a9b
+}
+
+.brand-title b {
+    background: linear-gradient(100deg, #443c91, #fa3f4b);
+    color: transparent;
+    background-clip: text
+}
+
+.auth-content {
+    width: min(420px, 100%);
+    margin-top: 76px;
+    display: flex;
+    flex-direction: column
+}
+
+.auth-content>p {
+    text-align: center;
+    font-size: 16px;
+    line-height: 1.55;
+    margin: 0 0 30px;
+    color: #303746
+}
+
+.auth-content>p strong {
+    color: #243bb2;
+    font-size: 14px
+}
+
+.auth-content label {
+    font-size: 12px;
+    margin-bottom: 6px;
+    color: #303746
+}
+
+.auth-content em {
+    color: #f04452;
+    font-style: normal
+}
+
+.phone-field {
+    height: 48px;
+    border: 1px solid #e3e6ed;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    padding: 0 12px;
+    gap: 10px;
+    color: #8792a4;
+    transition: border-color .2s, box-shadow .2s
+}
+
+.phone-field:focus-within {
+    border-color: #3449b5;
+    box-shadow: 0 0 0 3px #3449b51a
+}
+
+.phone-icon {
+    font-size: 16px
+}
+
+.country {
+    font-size: 13px;
+    border-right: 1px solid #e3e6ed;
+    padding-right: 10px
+}
+
+.phone-field input {
+    border: 0;
+    outline: 0;
+    flex: 1;
+    min-width: 0;
+    font-size: 13px;
+    color: #171b26;
+    background: transparent
+}
+
+.phone-field input::placeholder {
+    color: #a0a7b4
+}
+
+.primary-btn {
+    height: 44px;
+    background: #243bb2;
+    color: #fff;
+    border: 0;
+    border-radius: 7px;
+    margin-top: 14px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background .2s, transform .2s
+}
+
+.primary-btn:hover {
+    background: #182d96;
+    transform: translateY(-1px)
+}
+
+.primary-btn:focus-visible,
+.text-btn:focus-visible {
+    outline: 3px solid #3449b155;
+    outline-offset: 2px
+}
+
+.demo-hint {
+    text-align: center;
+    margin-top: 12px;
+    color: #7a8494;
+    font-size: 11px
+}
+
+.text-btn {
+    align-self: center;
+    margin-top: 13px;
+    border: 0;
+    background: none;
+    color: #3449b5;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer
+}
+
+.auth-footer {
+    width: 100%;
+    margin-top: auto;
+    display: flex;
+    align-items: end;
+    justify-content: space-between;
+    gap: 12px;
+    color: #667085;
+    font-size: 10px
+}
+
+.logos {
+    display: flex;
+    gap: 18px;
+    align-items: center;
+    color: #f04452;
+    font-weight: 800;
+    font-size: 14px;
+    line-height: 10px
+}
+
+.logos small {
+    display: block;
+    font-size: 9px;
+    color: #667085;
+    margin-top: 5px
+}
+
+.logos .bangur-logo {
+    color: #263a9b;
+    letter-spacing: 2px;
+    font-size: 11px
+}
+
+.logos .shree-logo {
+    font-family: Georgia, serif
+}
+
+@media(max-width:768px) {
+    .auth-card {
+        width: min(600px, 96vw);
+        padding: 60px 30px 22px
+    }
+
+    .auth-content {
+        margin-top: 65px
+    }
+}
+
+@media(max-width:480px) {
+    .auth-shell {
+        padding: 14px
+    }
+
+    .auth-card {
+        width: 100%;
+        min-height: 580px;
+        padding: 55px 22px 20px;
+        border-radius: 14px
+    }
+
+    .brand-title {
+        font-size: 42px
+    }
+
+    .auth-content {
+        margin-top: 65px
+    }
+
+    .auth-footer {
+        gap: 15px;
+        flex-wrap: wrap
+    }
+
+    .auth-footer>span {
+        font-size: 8px
+    }
+
+    .logos {
+        gap: 12px
+    }
+}
+
+@media(max-height:720px) {
+    .auth-card {
+        min-height: min(650px, calc(100vh - 32px));
+        padding-top: 42px
+    }
+
+    .auth-content {
+        margin-top: 46px
+    }
+}

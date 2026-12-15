@@ -1,7 +1,6 @@
 import { CommonModule } from '@angular/common';
 import { Component, inject } from '@angular/core';
 import { ModuleKey } from './models/types';
-import { ToastService } from './services/toast.service';
 import { SidebarComponent } from './layout/sidebar/sidebar.component';
 import { TopbarComponent } from './layout/topbar/topbar.component';
 import { ToastComponent } from './shared/toast/toast.component';
@@ -16,12 +15,14 @@ import { MrnComponent } from './pages/mrn/mrn.component';
 import { OrdersReportComponent } from './pages/orders-report/orders-report.component';
 import { StockComponent } from './pages/stock/stock.component';
 import { HistoricalBillingComponent } from './pages/historical-billing/historical-billing.component';
+import { ToastService } from './services/toast.service';
+import { LoginComponent } from './pages/login/login.component';
 
 @Component({
   selector: 'app-root',
   standalone: true,
   imports: [
-    CommonModule, SidebarComponent, TopbarComponent, ToastComponent,
+    CommonModule, SidebarComponent, TopbarComponent, ToastComponent, LoginComponent,
     OverviewComponent, MigoComponent, OrderFulfilmentComponent, InvoiceManagementComponent,
     EwayBillManagementComponent, IntraWarehouseMovementComponent, InventoryComponent,
     MrnComponent, OrdersReportComponent, StockComponent, HistoricalBillingComponent
@@ -32,7 +33,13 @@ import { HistoricalBillingComponent } from './pages/historical-billing/historica
 export class AppComponent {
   private toast = inject(ToastService);
   active: ModuleKey = 'Overview';
+  authenticated = false;
 
   selectMenu(name: ModuleKey) { this.active = name; }
-  logout() { this.toast.show('Demo session ended.'); }
+  login() { this.authenticated = true; }
+
+  logout() {
+    this.authenticated = false;
+    this.toast.show('Demo session ended.');
+  }
 }

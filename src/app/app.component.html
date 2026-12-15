@@ -1,9 +1,9 @@
-<div class="shell">
-  <app-sidebar [active]="active" (selectMenu)="selectMenu($event)" (logout)="logout()"></app-sidebar>
+<app-login *ngIf="!authenticated" (authenticated)="login()"></app-login>
 
+<div class="shell" *ngIf="authenticated">
+  <app-sidebar [active]="active" (selectMenu)="selectMenu($event)" (logout)="logout()"></app-sidebar>
   <main class="main">
     <app-topbar [active]="active" (logout)="logout()"></app-topbar>
-
     <ng-container [ngSwitch]="active">
       <app-overview *ngSwitchCase="'Overview'" (navigate)="selectMenu($event)"></app-overview>
       <app-migo *ngSwitchCase="'MIGO'"></app-migo>

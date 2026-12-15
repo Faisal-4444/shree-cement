@@ -1,0 +1,43 @@
+<main class="auth-shell">
+  <section class="auth-card" aria-labelledby="login-title">
+    <div class="brand-title" id="login-title"><span>We Are</span> <b>Shree.</b></div>
+
+    <div class="auth-content" *ngIf="!otpRequested; else verifyOtp">
+      <p>Enter your details to login.</p>
+      <label for="phone">Phone Number <em>*</em></label>
+      <div class="phone-field">
+        <span class="phone-icon" aria-hidden="true">&#9742;</span>
+        <span class="country">+91</span>
+        <input id="phone" name="phone" type="tel" maxlength="10" inputmode="numeric"
+          autocomplete="tel-national" placeholder="Enter phone number" [(ngModel)]="phone"
+          (ngModelChange)="phone = sanitizeDigits($event, 10)" (keyup.enter)="requestOtp()" />
+      </div>
+      <button class="primary-btn" type="button" (click)="requestOtp()">Request One-Time Password</button>
+      <small class="demo-hint">Demo access · Any 10-digit number</small>
+    </div>
+
+    <ng-template #verifyOtp>
+      <div class="auth-content">
+        <p>Enter the one-time password sent to<br><strong>+91 {{ phone }}</strong></p>
+        <label for="otp">One-Time Password <em>*</em></label>
+        <div class="phone-field otp-field">
+          <span class="phone-icon" aria-hidden="true">&#10022;</span>
+          <input id="otp" name="otp" type="text" maxlength="6" inputmode="numeric" autocomplete="one-time-code"
+            placeholder="Enter 6-digit OTP" [(ngModel)]="otp"
+            (ngModelChange)="otp = sanitizeDigits($event, 6)" (keyup.enter)="login()" />
+        </div>
+        <button class="primary-btn" type="button" (click)="login()">Verify &amp; Login</button>
+        <button class="text-btn" type="button" (click)="changePhone()">Change phone number</button>
+        <small class="demo-hint">Demo OTP · 123456</small>
+      </div>
+    </ng-template>
+
+    <footer class="auth-footer">
+      <div class="logos">
+        <strong class="shree-logo">Shree<small>Cement</small></strong>
+        <strong class="bangur-logo">BANGUR<small>CEMENT</small></strong>
+      </div>
+      <span>© 2026 Shree Cement | Bangur Cement</span>
+    </footer>
+  </section>
+</main>
