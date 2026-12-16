@@ -1,17 +1,92 @@
-.panel{background:#fff;border:1px solid #e6eaf1;border-radius:10px;overflow:hidden}
-.table-wrap{overflow:auto;width:100%}
-table{border-collapse:collapse;width:100%;white-space:nowrap;font-size:10px}
-thead{background:#f5f7fa;color:#647087}
-th{text-align:left;font-weight:550;padding:12px 13px}
-td{padding:13px;border-top:1px solid #edf0f4;color:#414b60}
-tbody tr.clickable{cursor:pointer}
-tbody tr.clickable:hover{background:#f9faff}
-.data-panel{padding:10px 12px 0}
-.data-panel th{padding:12px 10px}
-.data-panel td{padding:13px 10px}
-.subcell{display:block;color:#a0a8b6;font-size:8px;margin-top:4px}
-.status{display:inline-block;padding:5px 8px;border-radius:5px;font-size:9px;background:#f0f2f5}
-.status.pending{background:#ffe3e5;color:#bd3c47}
-.status.success{background:#dff7eb;color:#16865c}
-.empty{text-align:center!important;padding:30px!important;color:#9aa3b2}
-@media(max-width:700px){.data-panel{padding:5px}}
+.panel {
+    background: #fff;
+    border: 1px solid #e6eaf1;
+    border-radius: 10px;
+    overflow: hidden
+}
+
+.table-wrap {
+    overflow: auto;
+    width: 100%
+}
+
+table {
+    border-collapse: collapse;
+    width: 100%;
+    white-space: nowrap;
+    font-size: 10px
+}
+
+thead {
+    background: #f5f7fa;
+    color: #647087
+}
+
+th {
+    text-align: left;
+    font-weight: 550;
+    padding: 12px 13px
+}
+
+td {
+    padding: 13px;
+    border-top: 1px solid #edf0f4;
+    color: #414b60
+}
+
+tbody tr.clickable {
+    cursor: pointer
+}
+
+tbody tr.clickable:hover {
+    background: #f9faff
+}
+
+.data-panel {
+    padding: 10px 12px 0
+}
+
+.data-panel th {
+    padding: 12px 10px
+}
+
+.data-panel td {
+    padding: 13px 10px
+}
+
+.subcell {
+    display: block;
+    color: #a0a8b6;
+    font-size: 8px;
+    margin-top: 4px
+}
+
+.status {
+    display: inline-block;
+    padding: 5px 8px;
+    border-radius: 5px;
+    font-size: 9px;
+    background: #f0f2f5
+}
+
+.status.pending {
+    background: #ffe3e5;
+    color: #bd3c47
+}
+
+.status.success {
+    background: #dff7eb;
+    color: #16865c
+}
+
+.empty {
+    text-align: center !important;
+    padding: 30px !important;
+    color: #9aa3b2
+}
+
+@media(max-width:700px) {
+    .data-panel {
+        padding: 5px
+    }
+}

@@ -1,8 +1,52 @@
-.outline{border:1px solid #dfe4ed;background:#fff;color:#47536b;border-radius:6px;padding:8px 12px;font-size:10px}
-.outline:hover{border-color:#3150bf;color:#2745b8}
-.primary{border:0;border-radius:6px;background:#263fb2;color:#fff;padding:10px 15px;font-size:10px;box-shadow:0 2px 4px #263fb222}
-.primary:hover{background:#1c329c}
-.primary.small{padding:8px 12px}
-.text-button,.link-button{border:0;background:transparent;color:#3150bd;font-size:10px}
-.full{width:100%}
-.dark-button{background:#1e222b;color:#fff;border:0;border-radius:6px;padding:10px;font-size:10px}
+.outline {
+    border: 1px solid #dfe4ed;
+    background: #fff;
+    color: #47536b;
+    border-radius: 6px;
+    padding: 8px 12px;
+    font-size: 10px
+}
+
+.outline:hover {
+    border-color: #3150bf;
+    color: #2745b8
+}
+
+.primary {
+    border: 0;
+    border-radius: 6px;
+    background: #263fb2;
+    color: #fff;
+    padding: 10px 15px;
+    font-size: 10px;
+    box-shadow: 0 2px 4px #263fb222
+}
+
+.primary:hover {
+    background: #1c329c
+}
+
+.primary.small {
+    padding: 8px 12px
+}
+
+.text-button,
+.link-button {
+    border: 0;
+    background: transparent;
+    color: #3150bd;
+    font-size: 10px
+}
+
+.full {
+    width: 100%
+}
+
+.dark-button {
+    background: #1e222b;
+    color: #fff;
+    border: 0;
+    border-radius: 6px;
+    padding: 10px;
+    font-size: 10px
+}
