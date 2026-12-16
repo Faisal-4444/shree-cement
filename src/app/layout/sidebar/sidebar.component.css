@@ -99,9 +99,76 @@ nav {
 
 .nav-icon {
   width: 14px;
+  height: 14px;
   text-align: center;
   color: #5d6880;
   font-size: 14px
+}
+
+.nav-icon.overview-icon {
+  width: 12px;
+  height: 14px;
+  flex: 0 0 12px;
+}
+
+.nav-icon.migo-icon {
+  width: 14px;
+  height: 14px;
+  flex: 0 0 14px;
+}
+
+.nav-icon.order-fulfilment-icon {
+  width: 15px;
+  height: 14px;
+  flex: 0 0 15px;
+}
+
+.nav-icon.invoice-management-icon {
+  width: 14px;
+  height: 15px;
+  flex: 0 0 14px;
+}
+
+.nav-icon.eway-bill-icon {
+  width: 17px;
+  height: 12px;
+  flex: 0 0 17px;
+}
+
+.nav-icon.intra-warehouse-icon {
+  width: 18px;
+  height: 18px;
+  flex: 0 0 18px;
+}
+
+.nav-icon.inventory-icon {
+  width: 18px;
+  height: 18px;
+  flex: 0 0 18px;
+}
+
+.nav-icon.mrn-icon {
+  width: 12px;
+  height: 15px;
+  flex: 0 0 12px;
+}
+
+.nav-icon.orders-icon {
+  width: 18px;
+  height: 18px;
+  flex: 0 0 18px;
+}
+
+.nav-icon.stock-icon {
+  width: 18px;
+  height: 18px;
+  flex: 0 0 18px;
+}
+
+.nav-icon.historical-billing-icon {
+  width: 14px;
+  height: 14px;
+  flex: 0 0 14px;
 }
 
 .nav-link.active .nav-icon {

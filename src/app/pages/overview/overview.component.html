@@ -1,60 +1,133 @@
 <section class="content">
   <div class="welcome-row">
-    <div><h1>Good morning, Sujal</h1><p>Here’s what’s happening across your C&amp;F operations today.</p></div>
-    <span class="updated">● Live demo data · Updated just now</span>
+    <span class="updated">Live demo data � Updated just now</span>
   </div>
 
+  <!-- KPI cards -->
   <div class="kpis">
-    <button class="kpi" *ngFor="let k of kpis">
-      <span class="kpi-symbol" [ngClass]="k.tone">◷</span>
-      <small>{{ k.sub }}</small><strong>{{ k.value }}</strong><label>{{ k.label }}</label>
+    <button type="button" class="kpi" *ngFor="let k of kpis">
+      <div class="kpi-top">
+        <span class="kpi-symbol" [ngClass]="k.tone">◷</span>
+        <span class="orders-pill">{{ k.sub }}</span>
+      </div>
+      <div class="kpi-value">
+        <strong>{{ k.num }}</strong><span class="unit" *ngIf="k.unit">{{ k.unit }}</span>
+      </div>
+      <div class="kpi-foot">
+        <label>{{ k.label }}</label>
+        <span class="kpi-arrow" [ngClass]="k.tone">↗</span>
+      </div>
     </button>
   </div>
 
   <div class="overview-grid">
+    <!-- Billed Quantity -->
     <section class="panel">
       <div class="panel-head">
-        <div><h3>Billed Quantity</h3><small>Product-wise dispatch summary</small></div>
-        <button class="outline" (click)="navigate.emit('Orders')">View report ↗</button>
+        <div class="panel-title">
+          <span class="title-icon red">▤</span>
+          <h3>Billed Quantity</h3>
+        </div>
+        <div class="filters">
+          <span class="chip">GDF <i class="count">+4</i> <em>⌄</em></span>
+          <span class="chip">Shree Cement | OPC 43 Grade <i class="count">+4</i> <em>⌄</em></span>
+        </div>
       </div>
+
       <div class="table-wrap">
         <table>
-          <thead><tr><th>Product</th><th>Yesterday</th><th>Today</th><th>MTD</th></tr></thead>
+          <thead>
+            <tr>
+              <th>Product</th>
+              <th>Qty<br /><span>(Yesterday)</span></th>
+              <th>Qty<br /><span>(Today)</span></th>
+              <th>Qty<br /><span>(MTD)</span></th>
+            </tr>
+          </thead>
           <tbody>
             <tr *ngFor="let p of products">
-              <td><span class="product-icon">{{ p.icon }}</span>{{ p.name }}</td>
-              <td>{{ p.yesterday }} MT</td><td>{{ p.today }} MT</td><td><b>{{ p.mtd }} MT</b></td>
+              <td>
+                <img class="thumb" [src]="p.img" [alt]="p.name" />
+                <span class="product-name">{{ p.name }}</span>
+              </td>
+              <td>{{ p.yesterday }} MT</td>
+              <td>{{ p.today }} MT</td>
+              <td>{{ p.mtd }} MT</td>
             </tr>
           </tbody>
+          <tfoot>
+            <tr>
+              <td>Total -</td>
+              <td>{{ totalYesterday }} MT</td>
+              <td>{{ totalToday }} MT</td>
+              <td>{{ totalMtd }} MT</td>
+            </tr>
+          </tfoot>
         </table>
       </div>
     </section>
 
+    <!-- Available Stock -->
     <section class="panel">
       <div class="panel-head">
-        <div><h3>Available Stock</h3><small>Current warehouse inventory</small></div>
-        <button class="outline" (click)="navigate.emit('Stock')">View stock ↗</button>
+        <div class="panel-title">
+          <span class="title-icon red">◈</span>
+          <h3>Available Stock</h3>
+        </div>
+        <span class="chip plain">All Locations <em>⌄</em></span>
       </div>
-      <div class="stock-list">
-        <div *ngFor="let p of products">
-          <span class="product-icon">{{ p.icon }}</span><span class="stock-name">{{ p.name }}</span><b>{{ p.stock }} MT</b>
+
+      <div class="stock-grid">
+        <div class="stock-item" *ngFor="let p of products">
+          <img class="stock-img" [src]="p.img" [alt]="p.name" />
+          <span class="stock-name">{{ p.name }}</span>
+          <b>{{ p.stock }} MT</b>
         </div>
       </div>
-      <div class="stock-total">Total available <b>{{ stockTotal }} MT</b></div>
+      <div class="stock-total">Total - <b>{{ stockTotal }} MT</b></div>
     </section>
   </div>
 
+  <!-- Ageing stock -->
   <section class="panel ageing-panel">
     <div class="panel-head">
-      <div><h3>Ageing Stock in Warehouse</h3><small>Stock distribution by ageing bucket</small></div>
-      <button class="outline" (click)="navigate.emit('Stock')">Open stock report ↗</button>
-    </div>
-    <div class="ageing-grid">
-      <div *ngFor="let a of ageing" class="age-card">
-        <small>{{ a.label }}</small><b>{{ a.qty }} MT</b>
-        <div class="progress"><i [ngClass]="a.tone" [style.width.%]="a.share"></i></div>
-        <span>{{ a.share }}% of total</span>
+      <div class="panel-title">
+        <span class="title-icon blue">◔</span>
+        <h3>Ageing Stock in Warehouse | {{ asOf | date: 'MMMM d, y' }}</h3>
+      </div>
+      <div class="filters">
+        <span class="chip plain">All Locations <em>⌄</em></span>
+        <span class="chip">Shree Cement | OPC 43 Grade <i class="count">+1</i> <em>⌄</em></span>
       </div>
     </div>
+
+    <div class="ageing-grid">
+      <div *ngFor="let a of ageing" class="age-card" [ngClass]="a.tone">
+        <small>{{ a.label }}</small>
+        <b>{{ a.qty }} MT</b>
+        <div class="progress"><i [style.width.%]="a.share"></i></div>
+        <span>{{ a.share }}% of Total</span>
+      </div>
+    </div>
+
+    <div class="ageing-table-wrap">
+      <table class="ageing-table">
+        <thead>
+          <tr>
+            <th>Product</th>
+            <th *ngFor="let a of ageing">{{ a.label }}</th>
+            <th>Total Quantity (MT)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let r of ageingRows">
+            <td>{{ r.name }}</td>
+            <td *ngFor="let c of r.cells">{{ c }}</td>
+            <td><b>{{ r.total }}</b></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="ageing-note">All Values are in Metric Tonnes (MT)</p>
   </section>
 </section>

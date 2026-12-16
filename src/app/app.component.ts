@@ -33,12 +33,20 @@ import { LoginComponent } from './pages/login/login.component';
 export class AppComponent {
   private toast = inject(ToastService);
   active: ModuleKey = 'Overview';
-  authenticated = false;
+  authenticated = localStorage.getItem('shree-demo-authenticated') === 'true';
+  userName = localStorage.getItem('shree-demo-user-name') || 'Sujal';
 
   selectMenu(name: ModuleKey) { this.active = name; }
-  login() { this.authenticated = true; }
+  login(phone: string) {
+    this.userName = phone ? `+91 ${phone}` : 'Sujal';
+    localStorage.setItem('shree-demo-authenticated', 'true');
+    localStorage.setItem('shree-demo-user-name', this.userName);
+    this.authenticated = true;
+  }
 
   logout() {
+    localStorage.removeItem('shree-demo-authenticated');
+    localStorage.removeItem('shree-demo-user-name');
     this.authenticated = false;
     this.toast.show('Demo session ended.');
   }

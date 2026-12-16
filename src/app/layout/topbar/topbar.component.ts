@@ -2,7 +2,7 @@ import { CommonModule } from '@angular/common';
 import { Component, EventEmitter, Input, Output, inject } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { MODULE_META } from '../../models/menu.config';
-import { ModuleKey } from '../../models/types';
+import { IconKey, ModuleKey } from '../../models/types';
 import { DataService } from '../../services/mock-data.service';
 
 @Component({
@@ -14,6 +14,7 @@ import { DataService } from '../../services/mock-data.service';
 })
 export class TopbarComponent {
   @Input() active: ModuleKey = 'Overview';
+  @Input() userName = 'Sujal';
   @Output() logout = new EventEmitter<void>();
 
   warehouses = inject(DataService).warehouses;
@@ -22,4 +23,5 @@ export class TopbarComponent {
   showProfile = false;
 
   get meta() { return MODULE_META[this.active]; }
+
 }

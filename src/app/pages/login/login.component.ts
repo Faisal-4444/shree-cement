@@ -12,7 +12,7 @@ import { ToastService } from '../../services/toast.service';
 })
 export class LoginComponent {
   private toast = inject(ToastService);
-  @Output() authenticated = new EventEmitter<void>();
+  @Output() authenticated = new EventEmitter<string>();
 
   phone = '';
   otp = '';
@@ -36,7 +36,7 @@ export class LoginComponent {
       this.toast.show('For demo login, enter OTP 123456.');
       return;
     }
-    this.authenticated.emit();
+    this.authenticated.emit(this.phone);
     this.toast.show('Welcome to Shree Cement C&F Portal.');
   }
 
