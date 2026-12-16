@@ -8,7 +8,9 @@
     display: grid;
     place-items: center;
     padding: 25px;
-    background: linear-gradient(120deg, #111a2dde, #172235b8), radial-gradient(ellipse at 75% 20%, #687786 0, transparent 38%), linear-gradient(135deg, #353b41, #151a20);
+    background:
+        linear-gradient(120deg, rgba(9, 15, 25, .68), rgba(13, 22, 34, .62)),
+        url('/assets/products/sign_in_warehouse_background.jpeg') center / cover no-repeat;
     font-family: 'Inter', Arial, sans-serif
 }
 
