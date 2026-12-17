@@ -1,5 +1,6 @@
 import { CommonModule } from '@angular/common';
-import { Component, EventEmitter, Output } from '@angular/core';
+import { Component, EventEmitter, Input, Output } from '@angular/core';
+import { Row } from '../../../models/types';
 import { ModalShellComponent } from '../../../shared/modal-shell/modal-shell.component';
 
 @Component({
@@ -10,5 +11,8 @@ import { ModalShellComponent } from '../../../shared/modal-shell/modal-shell.com
   styleUrls: ['./reconciliation-record-modal.component.css']
 })
 export class ReconciliationRecordModalComponent {
+  @Input() record: Row | null = null;
   @Output() closed = new EventEmitter<void>();
+
+  num(value: unknown): number { return Number(value ?? 0); }
 }

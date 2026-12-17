@@ -1,27 +1,20 @@
 <app-modal-shell title="Initiate MIGO" (closed)="closed.emit()">
-  <div class="dialog-strip">STATUS - PARTIAL</div>
+  <div class="dialog-strip">STATUS - {{ record?.['status'] ?? 'PENDING' }}</div>
   <div class="detail-grid">
-    <div><small>DI NUMBER</small><b>900409985</b></div>
-    <div><small>LR/GR</small><b>1073/BNR/57</b></div>
-    <div><small>PRODUCT</small><b>Bangur POWERMAX TR PPC PP 50KG</b></div>
-    <div><small>TRANSPORTER NAME</small><b>Bhairavnath Roadline</b></div>
-    <div><small>TOTAL QUANTITY</small><b>40 MT</b></div>
-    <div><small>PENDING QUANTITY</small><b>20 MT</b></div>
-    <div><small>SOURCE PLANT</small><b>Beawar Plant</b></div>
-    <div><small>VEHICLE</small><b>RJ-14-GA-7821</b></div>
-    <div><small>INVOICE NUMBER</small><b>900409985</b></div>
-    <div><small>INVOICE DATE</small><b>26-06-2026</b></div>
+    <div><small>DI NUMBER</small><b>{{ record?.['di'] }}</b></div>
+    <div><small>LR/GR</small><b>{{ record?.['lr'] }}</b></div>
+    <div><small>PRODUCT</small><b>{{ record?.['product'] }}</b></div>
+    <div><small>INVOICE NUMBER</small><b>{{ record?.['invoice'] }}</b></div>
+    <div><small>DISPATCH QUANTITY</small><b>{{ record?.['qty'] }} MT</b></div>
+    <div><small>SOURCE PLANT</small><b>{{ record?.['source'] }}</b></div>
+    <div><small>VEHICLE</small><b>{{ record?.['vehicle'] }}</b></div>
   </div>
-
-  <div class="section-label">INWARD QUANTITY - 20 MT</div>
-  <div class="chip-row"><span>GDF (Fresh GD) - 18 MT</span><span>STG (Shortage) - 2 MT</span></div>
-
-  <h4>Allocate Pending Quantity</h4>
+  <h4>Allocate Received Quantity (MT)</h4>
   <div class="allocation-grid">
-    <label *ngFor="let n of allocationTypes">{{ n }}<input type="number" placeholder="0 MT"></label>
+    <label *ngFor="let allocation of allocationTypes">{{ allocation }}
+      <input type="number" min="0" step="0.1" [name]="allocation" [(ngModel)]="allocations[allocation]" placeholder="0 MT">
+    </label>
   </div>
-
-  <div class="dialog-actions">
-    <button class="primary full" (click)="confirmed.emit()">Confirm MIGO ›</button>
-  </div>
+  <div class="allocation-total">Allocated: {{ allocationTotal }} MT</div>
+  <div class="dialog-actions"><button class="primary full" [disabled]="allocationTotal <= 0" (click)="submit()">Confirm MIGO</button></div>
 </app-modal-shell>

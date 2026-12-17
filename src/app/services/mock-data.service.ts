@@ -1,8 +1,11 @@
-import { Injectable } from '@angular/core';
+import { Injectable, inject } from '@angular/core';
+import { Observable, tap } from 'rxjs';
 import { AgeingBucket, Kpi, Product, ReconProduct, Row } from '../models/types';
+import { API_PORT } from './api-port';
 
 @Injectable({ providedIn: 'root' })
 export class DataService {
+  private api = inject(API_PORT);
   kpis: Kpi[] = [
     { value: '147', label: 'Total Pending Orders', tone: 'purple', sub: '48 Orders' },
     { value: '100', label: 'Pending Orders (Credit Free)', tone: 'green', sub: '36 Orders' },
@@ -42,6 +45,44 @@ export class DataService {
   orderReportRows: Row[] = Array.from({ length: 5 }, () => ({ invoice: '1107251309', date: '26-06-2026', qty: '42.5', customer: 'Shiva Traders & Suppliers', product: 'Bangur POWERMAX TR...', transporter: 'Vijay Transport Company', vehicle: 'HR 67 E 3342' }));
   stockRows: Row[] = Array.from({ length: 5 }, () => ({ product: 'Bangur POWERMAX TR...', qty: '42.5', restricted: '12.5', unrestricted: '30', di: '42.5', plant: 'PB Nawan Pind', storage: 'GDF', batch: '2621022491', age: '20 Days' }));
   historicalRows: Row[] = Array.from({ length: 5 }, () => ({ invoice: '1107251309', date: '26-06-2026', product: 'Bangur POWERMAX TR...', qty: '42.5', customer: 'Shiva Traders & Suppliers', address: 'Solapur Yard', zone: 'Nabha' }));
+
+  constructor() {
+    this.loadCollection('migo', this.migoRows);
+    this.loadCollection('order-fulfilment', this.fulfilRows);
+    this.loadCollection('invoices', this.invoiceRows);
+    this.loadCollection('eway-bills', this.ewayRows);
+    this.loadCollection('warehouse-movements', this.warehouseRows);
+    this.loadCollection('inventory-audits', this.auditRows);
+    this.loadCollection('mrn', this.mrnRows);
+    this.loadCollection('orders-report', this.orderReportRows);
+    this.loadCollection('stock', this.stockRows);
+    this.loadCollection('historical-billing', this.historicalRows);
+  }
+
+  loadCollection(collection: string, target: Row[]): void {
+    this.api.list<Row>(collection, target).subscribe({
+      next: records => target.splice(0, target.length, ...records),
+      error: error => console.error(`Unable to load ${collection}`, error)
+    });
+  }
+
+  createRow(collection: string, target: Row[], record: Row): Observable<Row> {
+    return this.api.create<Row>(collection, record).pipe(tap(created => target.unshift(created)));
+  }
+
+  updateRow(collection: string, target: Row[], id: string, changes: Partial<Row>): Observable<Row> {
+    return this.api.update<Row>(collection, id, changes).pipe(tap(updated => {
+      const index = target.findIndex(record => record.id === id);
+      if (index >= 0) target[index] = updated;
+    }));
+  }
+
+  deleteRow(collection: string, target: Row[], id: string): Observable<void> {
+    return this.api.delete<Row>(collection, id).pipe(tap(() => {
+      const index = target.findIndex(record => record.id === id);
+      if (index >= 0) target.splice(index, 1);
+    }));
+  }
 
   /** Fresh copy every time a reconciliation flow starts. */
   createReconciliationProducts(): ReconProduct[] {

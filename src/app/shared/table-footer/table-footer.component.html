@@ -1,12 +1,10 @@
 <div class="table-footer">
-  <span>Showing {{ shown }} of {{ total }} records</span>
+  <span>Showing {{ total ? ((page - 1) * pageSize + 1) : 0 }}–{{ (page - 1) * pageSize + shown }} of {{ total }} records</span>
   <div class="pagination">
-    <button (click)="pageChange.emit(1)">«</button>
-    <button (click)="pageChange.emit(page > 1 ? page - 1 : 1)">‹</button>
+    <button [disabled]="page <= 1" (click)="pageChange.emit(1)" aria-label="First page">«</button>
+    <button [disabled]="page <= 1" (click)="pageChange.emit(page - 1)" aria-label="Previous page">‹</button>
     <button class="page-active">{{ page }}</button>
-    <button (click)="pageChange.emit(page + 1)">2</button>
-    <button>3</button><button>…</button><button>16</button>
-    <button (click)="pageChange.emit(page + 1)">›</button>
-    <button>»</button>
+    <button *ngIf="page < pageCount" (click)="pageChange.emit(page + 1)" aria-label="Next page">{{ page + 1 }}</button>
+    <button [disabled]="page >= pageCount" (click)="pageChange.emit(pageCount)" aria-label="Last page">»</button>
   </div>
 </div>

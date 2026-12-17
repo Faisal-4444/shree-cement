@@ -3,30 +3,30 @@
   <app-module-heading title="Invoice Management" subtitle="View generated invoices and correct invoice details."></app-module-heading>
 
   <div class="segmented">
-    <button class="chosen">▤ Generated Invoice</button>
-    <button>✎ Details Correction</button>
+    <button [class.chosen]="tab === 'Generated Invoice'" (click)="tab = 'Generated Invoice'">▤ Generated Invoice</button>
+    <button [class.chosen]="tab === 'Details Correction'" (click)="tab = 'Details Correction'">✎ Details Correction</button>
   </div>
 
   <div class="panel data-panel">
     <div class="table-wrap">
       <table>
         <thead>
-          <tr><th>Invoice Number</th><th>Document Number</th><th>Invoice Date ↕</th><th>E-Invoice Status</th><th>E-Way Bill Status</th><th>Invoice Quantity</th></tr>
+          <tr><th>Invoice Number</th><th>Document Number</th><th>Invoice Date ↕</th><th>E-Invoice Status</th><th>E-Way Bill Status</th><th>Invoice Quantity</th><th>Action</th></tr>
         </thead>
         <tbody>
-          <tr *ngFor="let r of visibleRows" class="clickable" (click)="selected = r">
+          <tr *ngFor="let r of pageRows" class="clickable" (click)="selected = r">
             <td>{{ r['invoice'] }}</td><td>{{ r['document'] }}</td>
             <td>{{ r['date'] }}<small class="subcell">12:30:01 PM</small></td>
             <td><span class="status" [class.pending]="startsWith(r['einvoice'], 'Pending')" [class.success]="startsWith(r['einvoice'], 'Generated')">{{ r['einvoice'] }}</span></td>
             <td><span class="status" [class.pending]="startsWith(r['eway'], 'Pending')" [class.success]="startsWith(r['eway'], 'Generated')">{{ r['eway'] }}</span></td>
-            <td>{{ r['qty'] }}</td>
+            <td>{{ r['qty'] }}</td><td><button class="link-button danger" (click)="$event.stopPropagation(); deleteRow(r)">Delete</button></td>
           </tr>
-          <tr *ngIf="!visibleRows.length"><td colspan="6" class="empty">No matching records found.</td></tr>
+          <tr *ngIf="!visibleRows.length"><td colspan="7" class="empty">No matching records found.</td></tr>
         </tbody>
       </table>
     </div>
-    <app-table-footer [shown]="visibleRows.length" [total]="rows.length" [(page)]="page"></app-table-footer>
+    <app-table-footer [shown]="pageRows.length" [total]="visibleRows.length" [(page)]="page"></app-table-footer>
   </div>
 
-  <app-invoice-correction-modal *ngIf="selected" (closed)="selected = null" (confirmed)="onConfirm()"></app-invoice-correction-modal>
+  <app-invoice-correction-modal *ngIf="selected" [record]="selected" (closed)="selected = null" (confirmed)="onConfirm($event)"></app-invoice-correction-modal>
 </section>

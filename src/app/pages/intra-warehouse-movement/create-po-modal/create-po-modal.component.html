@@ -1,15 +1,15 @@
 <app-modal-shell title="Create New Purchase Order" (closed)="closed.emit()">
   <div class="dialog-strip">PURCHASE ORDER DETAILS</div>
   <div class="form-stack two">
-    <label>Purchase Organization<input value="1000"></label>
-    <label>Purchase Group<input value="801"></label>
-    <label>Company Code<input value="1000"></label>
-    <label>PO Number<input placeholder="Enter PO number"></label>
-    <label>Source Plant<select><option>PB NAWAN PIND</option></select></label>
-    <label>Receiving Plant<select><option>HR NARNAUL II</option></select></label>
-    <label>Product<input value="Bangur POWERMAX TR PPC PP 50KG"></label>
-    <label>Delivery Quantity (MT)<input type="number" value="30.5"></label>
-    <label class="span-two">Remarks<textarea rows="2" placeholder="Enter remarks"></textarea></label>
+    <label>Purchase Organization<input value="1000" disabled></label>
+    <label>Purchase Group<input value="801" disabled></label>
+    <label>Company Code<input value="1000" disabled></label>
+    <label>PO Number<input name="po" [(ngModel)]="form.po" placeholder="Enter PO number" required></label>
+    <label>Source Plant<input name="sourcePlant" [(ngModel)]="form.sourcePlant"></label>
+    <label>Receiving Plant<input name="plant" [(ngModel)]="form.plant"></label>
+    <label>Product<input name="product" [(ngModel)]="form.product" required></label>
+    <label>Delivery Quantity (MT)<input name="poQty" type="number" min="0.1" step="0.1" [(ngModel)]="form.poQty" required></label>
+    <label class="span-two">Remarks<textarea name="remarks" rows="2" [(ngModel)]="form.remarks" placeholder="Enter remarks"></textarea></label>
   </div>
-  <div class="dialog-actions"><button class="primary full" (click)="confirmed.emit()">Create Purchase Order</button></div>
+  <div class="dialog-actions"><button class="primary full" [disabled]="!form.po.trim() || form.poQty <= 0" (click)="submit()">Create Purchase Order</button></div>
 </app-modal-shell>

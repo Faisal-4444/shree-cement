@@ -17,6 +17,7 @@ import { StockComponent } from './pages/stock/stock.component';
 import { HistoricalBillingComponent } from './pages/historical-billing/historical-billing.component';
 import { ToastService } from './services/toast.service';
 import { LoginComponent } from './pages/login/login.component';
+import { readBrowserStorage, removeBrowserStorage, writeBrowserStorage } from './services/browser-storage';
 
 @Component({
   selector: 'app-root',
@@ -33,20 +34,20 @@ import { LoginComponent } from './pages/login/login.component';
 export class AppComponent {
   private toast = inject(ToastService);
   active: ModuleKey = 'Overview';
-  authenticated = localStorage.getItem('shree-demo-authenticated') === 'true';
-  userName = localStorage.getItem('shree-demo-user-name') || 'Sujal';
+  authenticated = readBrowserStorage('shree-demo-authenticated') === 'true';
+  userName = readBrowserStorage('shree-demo-user-name') || 'Sujal';
 
   selectMenu(name: ModuleKey) { this.active = name; }
   login(phone: string) {
     this.userName = phone ? `+91 ${phone}` : 'Sujal';
-    localStorage.setItem('shree-demo-authenticated', 'true');
-    localStorage.setItem('shree-demo-user-name', this.userName);
+    writeBrowserStorage('shree-demo-authenticated', 'true');
+    writeBrowserStorage('shree-demo-user-name', this.userName);
     this.authenticated = true;
   }
 
   logout() {
-    localStorage.removeItem('shree-demo-authenticated');
-    localStorage.removeItem('shree-demo-user-name');
+    removeBrowserStorage('shree-demo-authenticated');
+    removeBrowserStorage('shree-demo-user-name');
     this.authenticated = false;
     this.toast.show('Demo session ended.');
   }

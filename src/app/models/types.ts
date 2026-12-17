@@ -1,4 +1,4 @@
-export type Row = Record<string, string | number>;
+export type Row = Record<string, string | number> & { id?: string };
 
 export type ModuleKey =
   | 'Overview' | 'MIGO' | 'Order Fulfilment' | 'Invoice Management'

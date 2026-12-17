@@ -1,25 +1,21 @@
 <app-modal-shell [title]="title" (closed)="closed.emit()">
   <div class="dialog-strip">ORDER DETAILS</div>
   <div class="detail-grid">
-    <div><small>DI NUMBER</small><b>900409985</b></div>
-    <div><small>DELIVERY QUANTITY</small><b>30.5 MT</b></div>
-    <div><small>ORDER ID</small><b>4700987</b></div>
-    <div><small>ORDER DATE</small><b>26-06-2026</b></div>
-    <div><small>SHIP TO ZONE</small><b>Nabha</b></div>
-    <div><small>SHIP TO</small><b>Nashik Depot</b></div>
-    <div><small>INCO TERM</small><b>FTP</b></div>
-    <div><small>CUSTOMER</small><b>Shiva Traders &amp; Suppliers</b></div>
-    <div><small>DISTRIBUTION CHANNEL</small><b>10</b></div>
-    <div><small>SOURCE PLANT</small><b>PB NAWAN PIND</b></div>
-    <div class="span-two"><small>PRODUCT</small><b>Bangur POWERMAX TR PPC PP 50KG</b></div>
+    <div><small>DI NUMBER</small><b>{{ record?.['di'] ?? '900409985' }}</b></div>
+    <div><small>DELIVERY QUANTITY</small><b>{{ record?.['diQty'] ?? record?.['qty'] ?? '30.5' }} MT</b></div>
+    <div><small>ORDER ID</small><b>{{ record?.['order'] ?? '4700987' }}</b></div>
+    <div><small>ORDER DATE</small><b>{{ record?.['date'] ?? '26-06-2026' }}</b></div>
+    <div><small>SHIP TO</small><b>{{ record?.['ship'] ?? record?.['address'] ?? 'Nashik Depot' }}</b></div>
+    <div><small>CUSTOMER</small><b>{{ record?.['customer'] ?? 'Shiva Traders & Suppliers' }}</b></div>
+    <div class="span-two"><small>PRODUCT</small><b>{{ record?.['product'] ?? 'Bangur POWERMAX TR PPC PP 50KG' }}</b></div>
   </div>
   <div class="form-stack two">
-    <label>LR/GR Number<input placeholder="Input LR/GR Number"></label>
-    <label>LR/GR Date<input type="date" value="2026-06-26"></label>
-    <label>Vehicle Number<input placeholder="Input Vehicle Number"></label>
-    <label>Driver Code<input placeholder="Input Driver Code"></label>
-    <label>Driver Name<input placeholder="Input Driver Name"></label>
-    <label>Driver Mobile<input placeholder="Input Driver Mobile"></label>
+    <label>LR/GR Number<input name="lr" [(ngModel)]="form['lr']" placeholder="Input LR/GR Number"></label>
+    <label>LR/GR Date<input name="lrDate" type="date" [(ngModel)]="form['lrDate']"></label>
+    <label>Vehicle Number<input name="vehicle" [(ngModel)]="form['vehicle']" placeholder="Input Vehicle Number"></label>
+    <label>Driver Code<input name="driverCode" [(ngModel)]="form['driverCode']" placeholder="Input Driver Code"></label>
+    <label>Driver Name<input name="driverName" [(ngModel)]="form['driverName']" placeholder="Input Driver Name"></label>
+    <label>Driver Mobile<input name="driverMobile" [(ngModel)]="form['driverMobile']" placeholder="Input Driver Mobile"></label>
   </div>
-  <div class="dialog-actions"><button class="primary full" (click)="confirmed.emit()">Confirm &amp; Generate Documents</button></div>
+  <div class="dialog-actions"><button class="primary full" (click)="save()">Confirm &amp; Generate Documents</button></div>
 </app-modal-shell>

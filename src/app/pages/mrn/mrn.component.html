@@ -8,19 +8,19 @@
   <div class="panel data-panel">
     <div class="table-wrap">
       <table>
-        <thead><tr><th>Vehicle Number</th><th>Quantity (MT)</th><th>Product</th><th>GDF (MT)</th><th>STG (MT)</th><th>DTP (MT)</th><th>Source Plant</th></tr></thead>
+        <thead><tr><th>Vehicle Number</th><th>Quantity (MT)</th><th>Product</th><th>GDF (MT)</th><th>STG (MT)</th><th>DTP (MT)</th><th>Source Plant</th><th>Action</th></tr></thead>
         <tbody>
-          <tr *ngFor="let r of visibleRows" class="clickable" (click)="selected = r">
-            <td>{{ r['vehicle'] }}</td><td>{{ r['qty'] }}</td><td>{{ r['product'] }}</td><td>{{ r['gdf'] }}</td><td>{{ r['stg'] }}</td><td>{{ r['dtp'] }}</td><td>{{ r['source'] }}</td>
+          <tr *ngFor="let r of pageRows" class="clickable" (click)="selected = r">
+            <td>{{ r['vehicle'] }}</td><td>{{ r['qty'] }}</td><td>{{ r['product'] }}</td><td>{{ r['gdf'] }}</td><td>{{ r['stg'] }}</td><td>{{ r['dtp'] }}</td><td>{{ r['source'] }}</td><td><button class="link-button danger" (click)="$event.stopPropagation(); deleteRow(r)">Delete</button></td>
           </tr>
-          <tr *ngIf="!visibleRows.length"><td colspan="7" class="empty">No matching records found.</td></tr>
+          <tr *ngIf="!visibleRows.length"><td colspan="8" class="empty">No matching records found.</td></tr>
         </tbody>
       </table>
     </div>
-    <app-table-footer [shown]="visibleRows.length" [total]="rows.length" [(page)]="page"></app-table-footer>
+    <app-table-footer [shown]="pageRows.length" [total]="visibleRows.length" [(page)]="page"></app-table-footer>
   </div>
 
   <app-report-footer (download)="download()"></app-report-footer>
 
-  <app-order-details-modal *ngIf="selected" title="Record Details" (closed)="selected = null" (confirmed)="onConfirm()"></app-order-details-modal>
+  <app-order-details-modal *ngIf="selected" title="Record Details" (closed)="selected = null" [record]="selected" (confirmed)="onConfirm($event)"></app-order-details-modal>
 </section>

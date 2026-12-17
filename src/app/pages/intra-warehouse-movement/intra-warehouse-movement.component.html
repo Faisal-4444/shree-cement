@@ -9,20 +9,20 @@
     <div class="table-wrap">
       <table>
         <thead>
-          <tr><th>DI Number</th><th>PO Number</th><th>Document Date</th><th>Product</th><th>PO Qty (MT)</th><th>Delivery Qty (MT)</th><th>Pending Qty (MT)</th><th>Receiving Plant</th></tr>
+          <tr><th>DI Number</th><th>PO Number</th><th>Document Date</th><th>Product</th><th>PO Qty (MT)</th><th>Delivery Qty (MT)</th><th>Pending Qty (MT)</th><th>Receiving Plant</th><th>Action</th></tr>
         </thead>
         <tbody>
-          <tr *ngFor="let r of visibleRows" class="clickable" (click)="selected = r">
+          <tr *ngFor="let r of pageRows" class="clickable" (click)="selected = r">
             <td>{{ r['di'] }}</td><td>{{ r['po'] }}</td><td>{{ r['date'] }}</td><td>{{ r['product'] }}</td>
-            <td>{{ r['poQty'] }}</td><td>{{ r['delivery'] }}</td><td>{{ r['pending'] }}</td><td>{{ r['plant'] }}</td>
+            <td>{{ r['poQty'] }}</td><td>{{ r['delivery'] }}</td><td>{{ r['pending'] }}</td><td>{{ r['plant'] }}</td><td><button class="link-button danger" (click)="$event.stopPropagation(); deleteRow(r)">Delete</button></td>
           </tr>
-          <tr *ngIf="!visibleRows.length"><td colspan="8" class="empty">No matching records found.</td></tr>
+          <tr *ngIf="!visibleRows.length"><td colspan="9" class="empty">No matching records found.</td></tr>
         </tbody>
       </table>
     </div>
-    <app-table-footer [shown]="visibleRows.length" [total]="rows.length" [(page)]="page"></app-table-footer>
+    <app-table-footer [shown]="pageRows.length" [total]="visibleRows.length" [(page)]="page"></app-table-footer>
   </div>
 
-  <app-order-details-modal *ngIf="selected" title="Generate Billing Documents" (closed)="selected = null" (confirmed)="onConfirm()"></app-order-details-modal>
-  <app-create-po-modal *ngIf="creating" (closed)="creating = false" (confirmed)="onConfirm()"></app-create-po-modal>
+  <app-order-details-modal *ngIf="selected" title="Generate Billing Documents" [record]="selected" (closed)="selected = null" (confirmed)="onConfirm($event)"></app-order-details-modal>
+  <app-create-po-modal *ngIf="creating" (closed)="creating = false" (confirmed)="onCreate($event)"></app-create-po-modal>
 </section>
