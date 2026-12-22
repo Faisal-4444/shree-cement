@@ -1,0 +1,22 @@
+http://justpaste.app/---------
+-----------------------------------------------------------------
+http://github.com/nvm-windows/nvm/releases
+nvm i version(22)
+nvm use version(22)
+------------------------------------------------------------
+npm config set strict-ssl false
+npm install -g @angular/cli
+-----------------------------------------------------------
+
+
+
+
+----------SPARTACUS INSTALL ISSUE FIX CODE------------------
+
+rmdir /s /q Shree-cement
+npx @angular/cli@21 new Shree-cement --style=scss --routing=true --standalone=false --ssr=false --zoneless=false
+
+npm install --legacy-peer-deps
+
+
+ng add @spartacus/schematics@221121.20 --baseUrl https://your-commerce-backend:9002/ --baseSite=electronics-spa --occPrefix=/occ/v2/ --no-interactive
